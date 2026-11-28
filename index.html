@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PH3020 Shark Tank: Speaking Order</title>
+<style>
+  :root{
+    --teal:#007298; --teal-dk:#006688; --deep:#00506B; --gold:#FFC72C; --light:#C4DFE9; --ink:#0B2A38; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--teal);color:var(--white);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;overflow:hidden}
+  .band{height:6.2vh;min-height:44px;background:var(--teal-dk) url("assets/band.png") repeat-x;background-size:auto 100%;display:flex;align-items:flex-end;padding:0 3vw 0.9vh}
+  .band img{height:1.8vh;min-height:12px}
+  .band .rule{flex:1;height:1px;background:rgba(255,255,255,.55);margin:0 0 .7vh 1.2vw}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* Lock screen */
+  #lock{height:calc(100vh - 6.2vh);display:flex;align-items:center;justify-content:center}
+  .lockcard{width:min(720px,90vw);text-align:left}
+  .eyebrow{font-size:clamp(11px,1.05vw,18px);font-weight:700;letter-spacing:.18em;color:var(--light)}
+  .lockcard h1{font-size:clamp(34px,4.2vw,72px);margin:.4em 0 .25em}
+  .lockcard p{color:var(--light);font-size:clamp(15px,1.3vw,22px);margin:0 0 1.4em}
+  .lockrow{display:flex;gap:12px}
+  .lockrow input{flex:1;font-size:20px;padding:14px 16px;border-radius:8px;border:2px solid var(--light);background:var(--white);color:var(--ink)}
+  .lockrow button{font-size:19px;font-weight:700;padding:14px 26px;border-radius:8px;border:0;background:var(--gold);color:var(--ink)}
+  #lockMsg{min-height:1.6em;margin-top:12px;color:var(--gold);font-weight:700}
+
+  /* App */
+  #app{height:calc(100vh - 6.2vh);display:flex;flex-direction:column;padding:2.2vh 3vw 2.4vh}
+  .titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:2vw;margin-bottom:2.2vh}
+  .titlebar h1{font-size:clamp(26px,3.1vw,60px);margin:.25em 0 0;display:flex;align-items:center;gap:.4em}
+  .titlebar h1 svg{height:.85em;width:auto}
+  .date{color:var(--gold);font-weight:700;font-size:clamp(14px,1.5vw,28px);white-space:nowrap;padding-bottom:.35em}
+  .grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:2.4vw}
+
+  .stage{display:flex;flex-direction:column;align-items:center;min-height:0}
+  .slotlabel{font-size:clamp(16px,1.6vw,30px);font-weight:700;letter-spacing:.06em;color:var(--light);margin-bottom:1.2vh}
+  .slotlabel b{color:var(--gold)}
+  .reel{width:100%;flex:1;min-height:0;background:var(--white);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.2vh 1.5vw;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+  .reel .frame{height:72%;aspect-ratio:272/326;border-radius:10px;overflow:hidden;background:#E7F1F5;display:flex;align-items:center;justify-content:center}
+  .reel .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .reel .frame svg{width:70%;height:auto}
+  .reel .name{font-size:clamp(26px,3.6vw,68px);font-weight:700;margin-top:1.6vh;color:var(--deep);min-height:1.15em;line-height:1.15}
+  .reel.spinning .frame{filter:blur(1.2px)}
+  .reel.landed .frame{animation:pop .5s ease-out}
+  .reel.landed .name{color:var(--teal)}
+  @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+  .controls{display:flex;gap:1vw;margin-top:2vh;width:100%}
+  .btn{flex:1;font-size:clamp(16px,1.5vw,28px);font-weight:700;padding:1.6vh 1vw;border-radius:10px;border:0;background:var(--gold);color:var(--ink)}
+  .btn.ghost{flex:0 0 auto;background:transparent;color:var(--white);border:2px solid var(--light);padding-left:1.6vw;padding-right:1.6vw}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  .tank{width:100%;margin-top:2vh}
+  .tanklabel{font-size:clamp(12px,1vw,18px);font-weight:700;letter-spacing:.14em;color:var(--light);margin-bottom:.8vh}
+  .pool{display:flex;flex-wrap:wrap;gap:.5vw;min-height:3.2vw}
+  .pool img{width:3vw;height:3vw;min-width:26px;min-height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
+
+  .board{display:flex;flex-direction:column;min-height:0}
+  .board ol{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vh 1.2vw}
+  .slot{background:rgba(255,255,255,.10);border:2px dashed rgba(196,223,233,.45);border-radius:10px;display:flex;align-items:center;gap:.9vw;padding:0 1vw;min-height:0}
+  .slot .num{flex:0 0 auto;width:2.6vw;height:2.6vw;min-width:26px;min-height:26px;border-radius:50%;background:rgba(255,255,255,.18);color:var(--light);font-weight:700;font-size:clamp(13px,1.25vw,24px);display:flex;align-items:center;justify-content:center}
+  .slot .who{font-size:clamp(14px,1.45vw,28px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot img{flex:0 0 auto;height:78%;aspect-ratio:1;border-radius:8px;object-fit:cover}
+  .slot.filled{background:var(--white);border:2px solid var(--white);color:var(--ink)}
+  .slot.filled .num{background:var(--gold);color:var(--ink)}
+  .slot.next{border-color:var(--gold);border-style:solid}
+  .slot.new{animation:flash 1.1s ease-out}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,199,44,.95)}100%{box-shadow:0 0 0 1.4vw rgba(255,199,44,0)}}
+  .boardfoot{display:flex;gap:1vw;align-items:center;margin-top:1.8vh;min-height:44px}
+  .boardfoot .btn{flex:0 0 auto;font-size:clamp(13px,1.1vw,20px);padding:1.1vh 1.4vw}
+  .boardfoot .spacer{flex:1}
+  .linkbtn{background:none;border:0;color:var(--light);font-size:clamp(12px,1vw,18px);text-decoration:underline;padding:8px}
+  #toast{color:var(--gold);font-weight:700;font-size:clamp(13px,1.1vw,20px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="band"><img src="assets/hpu_wordmark_white.png" alt="Hawaiʻi Pacific University"><div class="rule"></div></div>
+
+<section id="lock">
+  <form class="lockcard" id="lockForm">
+    <div class="eyebrow">PH3020 EPIDEMIOLOGY · FALL 2026 · SHARK TANK PITCH</div>
+    <h1>Speaking Order</h1>
+    <p>Instructor access only.</p>
+    <div class="lockrow">
+      <label for="pw" class="sr">Password</label>
+      <input id="pw" type="password" autocomplete="off" placeholder="Password" autofocus>
+      <button type="submit">Unlock</button>
+    </div>
+    <div id="lockMsg" role="alert"></div>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <div class="titlebar">
+    <div>
+      <div class="eyebrow">PH3020 EPIDEMIOLOGY · FALL 2026 · SHARK TANK PITCH</div>
+      <h1>
+        <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 34 C18 30 26 18 30 4 C36 14 44 26 58 34 Z" fill="#FFFFFF"/><path d="M2 36 Q10 32 18 36 T34 36 T50 36 T62 36" stroke="#FFC72C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        Pitch Night Speaking Order
+      </h1>
+    </div>
+    <div class="date">Pitches: Tuesday, December 8</div>
+  </div>
+
+  <div class="grid">
+    <section class="stage" aria-label="Draw">
+      <div class="slotlabel" id="slotLabel" aria-live="polite"></div>
+      <div class="reel" id="reel">
+        <div class="frame" id="frame"></div>
+        <div class="name" id="reelName"></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="drawBtn">Draw the next pitch</button>
+        <button class="btn ghost" id="restBtn">Reveal the rest</button>
+      </div>
+      <div class="tank">
+        <div class="tanklabel">STILL IN THE TANK <span id="leftCount"></span></div>
+        <div class="pool" id="pool"></div>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Speaking order">
+      <ol id="lineup"></ol>
+      <div class="boardfoot">
+        <button class="btn" id="copyBtn">Copy order</button>
+        <button class="btn" id="csvBtn">Download CSV</button>
+        <span id="toast" aria-live="polite"></span>
+        <span class="spacer"></span>
+        <button class="linkbtn" id="restartBtn">Start over</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+  const FIN = '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M14 66 C38 60 52 36 60 8 C70 28 86 50 110 66 Z" fill="#007298"/><path d="M4 70 Q16 63 28 70 T52 70 T76 70 T100 70 T118 70" stroke="#FFC72C" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+  const KEY = 'ph3020-pitch-order-v1';
+  const N = 18;
+  let roster = [], order = [], busy = false;
+  const $ = (id) => document.getElementById(id);
+
+  const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function unlock(pw){
+    const enc = await (await fetch('roster.enc.json', {cache:'no-store'})).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(enc.salt), iterations:enc.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(enc.iv)}, key, b64(enc.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  // Unbiased random integer in [0, n)
+  function randInt(n){
+    const max = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= max);
+    return a[0] % n;
+  }
+  const remaining = () => roster.map((_, i) => i).filter(i => !order.includes(i));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(order)); } catch(e){} };
+  function load(){
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (Array.isArray(o) && o.every(i => Number.isInteger(i) && i >= 0 && i < roster.length) && new Set(o).size === o.length) order = o;
+    } catch(e){}
+  }
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  function showFace(i, landed){
+    const reel = $('reel');
+    reel.classList.toggle('landed', !!landed);
+    $('frame').innerHTML = '<img alt="" src="' + roster[i].photo + '">';
+    $('reelName').textContent = roster[i].name;
+    if (landed){ void reel.offsetWidth; reel.classList.remove('landed'); void reel.offsetWidth; reel.classList.add('landed'); }
+  }
+  function showIdle(){
+    $('reel').classList.remove('landed', 'spinning');
+    $('frame').innerHTML = FIN;
+    $('reelName').textContent = order.length ? '' : 'Ready to draw';
+  }
+
+  function render(newIdx){
+    const done = order.length === N;
+    $('slotLabel').innerHTML = done ? '<b>Order set!</b> See you December 8.' : 'Drawing pitch <b>' + (order.length + 1) + '</b> of ' + N;
+    $('drawBtn').disabled = busy || done;
+    $('restBtn').disabled = busy || done || order.length === 0;
+    const left = remaining();
+    $('leftCount').textContent = '(' + left.length + ')';
+    $('pool').innerHTML = left.map(i => '<img alt="' + roster[i].name + '" title="' + roster[i].name + '" src="' + roster[i].photo + '">').join('');
+    let html = '';
+    for (let k = 0; k < N; k++){
+      const i = order[k];
+      if (i === undefined){
+        html += '<li class="slot' + (k === order.length && !busy ? ' next' : '') + '"><span class="num">' + (k + 1) + '</span></li>';
+      } else {
+        html += '<li class="slot filled' + (k === newIdx ? ' new' : '') + '"><span class="num">' + (k + 1) + '</span><img alt="" src="' + roster[i].photo + '"><span class="who">' + roster[i].name + '</span></li>';
+      }
+    }
+    $('lineup').innerHTML = html;
+  }
+
+  async function spinTo(pick){
+    const reel = $('reel'), left = remaining();
+    reel.classList.add('spinning');
+    let delay = 55, last = -1;
+    while (delay < 380){
+      let f = left[randInt(left.length)];
+      if (left.length > 1) while (f === last) f = left[randInt(left.length)];
+      last = f; showFace(f, false);
+      await sleep(delay);
+      delay *= 1.13;
+    }
+    reel.classList.remove('spinning');
+    showFace(pick, true);
+  }
+
+  async function draw(){
+    if (busy || order.length >= N) return;
+    busy = true; render();
+    const left = remaining(), pick = left[randInt(left.length)];
+    await spinTo(pick);
+    order.push(pick); save();
+    busy = false; render(order.length - 1);
+    if (order.length === N - 1){
+      busy = true; render(order.length - 1);
+      await sleep(1600);
+      const last = remaining()[0];
+      showFace(last, true);
+      order.push(last); save();
+      busy = false; render(N - 1);
+    }
+  }
+
+  async function revealRest(){
+    if (busy || order.length >= N) return;
+    busy = true; render();
+    while (order.length < N){
+      const left = remaining(), pick = left[randInt(left.length)];
+      showFace(pick, true);
+      order.push(pick); save();
+      render(order.length - 1);
+      await sleep(450);
+    }
+    busy = false; render();
+  }
+
+  const asText = () => order.map((i, k) => (k + 1) + '. ' + roster[i].name).join('\n');
+  function toast(t){ $('toast').textContent = t; setTimeout(() => { $('toast').textContent = ''; }, 2500); }
+
+  $('drawBtn').addEventListener('click', draw);
+  $('restBtn').addEventListener('click', revealRest);
+  $('copyBtn').addEventListener('click', async () => {
+    if (!order.length) return toast('Nothing drawn yet.');
+    try { await navigator.clipboard.writeText(asText()); toast('Order copied.'); } catch(e){ prompt('Copy the order:', asText()); }
+  });
+  $('csvBtn').addEventListener('click', () => {
+    if (!order.length) return toast('Nothing drawn yet.');
+    const csv = 'Order,Name\n' + order.map((i, k) => (k + 1) + ',' + roster[i].name).join('\n') + '\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    a.download = 'PH3020_Pitch_Order.csv';
+    a.click();
+  });
+  $('restartBtn').addEventListener('click', () => {
+    if (busy) return;
+    if (!confirm('Start over? This clears the current speaking order.')) return;
+    order = []; save(); showIdle(); render();
+  });
+
+  $('lockForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('lockMsg').textContent = 'Unlocking…';
+    try {
+      roster = await unlock($('pw').value);
+      $('pw').value = '';
+      $('lock').hidden = true; $('app').hidden = false;
+      load();
+      if (order.length) showFace(order[order.length - 1], false); else showIdle();
+      render();
+    } catch(err){
+      $('lockMsg').textContent = 'Incorrect password. Try again.';
+      $('pw').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
