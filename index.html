@@ -42,10 +42,10 @@
   .slotlabel{font-size:clamp(16px,1.6vw,30px);font-weight:700;letter-spacing:.06em;color:var(--light);margin-bottom:1.2vh}
   .slotlabel b{color:var(--gold)}
   .reel{width:100%;flex:1;min-height:0;background:var(--white);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.2vh 1.5vw;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
-  .reel .frame{height:72%;max-height:400px;aspect-ratio:272/326;border-radius:10px;overflow:hidden;background:#E7F1F5;display:flex;align-items:center;justify-content:center}
+  .reel .frame{height:46%;max-height:240px;aspect-ratio:272/326;border-radius:10px;overflow:hidden;background:#E7F1F5;display:flex;align-items:center;justify-content:center}
   .reel .frame img{width:100%;height:100%;object-fit:cover;display:block}
   .reel .frame svg{width:70%;height:auto}
-  .reel .name{font-size:clamp(26px,3.6vw,68px);font-weight:700;margin-top:1.6vh;color:var(--deep);min-height:1.15em;line-height:1.15}
+  .reel .name{font-size:clamp(40px,6vw,120px);font-weight:700;margin-top:2.2vh;letter-spacing:-.01em;color:var(--deep);min-height:1.15em;line-height:1.15}
   .reel.spinning .frame{filter:blur(1.2px)}
   .reel.landed .frame{animation:pop .5s ease-out}
   .reel.landed .name{color:var(--teal)}
@@ -65,8 +65,8 @@
   .board ol{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vh 1.2vw}
   .slot{background:rgba(255,255,255,.10);border:2px dashed rgba(196,223,233,.45);border-radius:10px;display:flex;align-items:center;gap:.9vw;padding:0 1vw;min-height:0}
   .slot .num{flex:0 0 auto;width:2.6vw;height:2.6vw;min-width:26px;min-height:26px;border-radius:50%;background:rgba(255,255,255,.18);color:var(--light);font-weight:700;font-size:clamp(13px,1.25vw,24px);display:flex;align-items:center;justify-content:center}
-  .slot .who{font-size:clamp(14px,1.45vw,28px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .slot img{flex:0 0 auto;height:78%;aspect-ratio:1;border-radius:8px;object-fit:cover}
+  .slot .who{font-size:clamp(15px,1.65vw,32px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot img{flex:0 0 auto;height:62%;aspect-ratio:1;border-radius:8px;object-fit:cover}
   .slot.filled{background:var(--white);border:2px solid var(--white);color:var(--ink)}
   .slot.filled .num{background:var(--gold);color:var(--ink)}
   .slot.next{border-color:var(--gold);border-style:solid}
@@ -84,7 +84,8 @@
     #app{height:auto;padding:16px 5vw 28px}
     .titlebar{flex-direction:column;align-items:flex-start;gap:6px}
     .grid{grid-template-columns:1fr;gap:20px}
-    .reel{flex:none;height:56vh;min-height:320px}
+    .reel{flex:none;height:auto;min-height:0;padding:24px 16px}
+    .reel .frame{height:200px}
     .pool img{width:36px;height:36px}
     .board ol{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .slot{min-height:58px;padding:6px 8px;gap:8px}
