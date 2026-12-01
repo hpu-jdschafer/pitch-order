@@ -45,7 +45,7 @@
   .reel .frame{height:46%;max-height:240px;aspect-ratio:272/326;border-radius:10px;overflow:hidden;background:#E7F1F5;display:flex;align-items:center;justify-content:center}
   .reel .frame img{width:100%;height:100%;object-fit:cover;display:block}
   .reel .frame svg{width:70%;height:auto}
-  .reel .name{font-size:clamp(40px,6vw,120px);font-weight:700;margin-top:2.2vh;letter-spacing:-.01em;color:var(--deep);min-height:1.15em;line-height:1.15}
+  .reel .name{font-size:clamp(40px,6vw,120px);font-weight:700;margin-top:2.2vh;letter-spacing:-.01em;color:var(--deep);min-height:1.15em;line-height:1.15;white-space:nowrap;max-width:100%}
   .reel.spinning .frame{filter:blur(1.2px)}
   .reel.landed .frame{animation:pop .5s ease-out}
   .reel.landed .name{color:var(--teal)}
@@ -192,14 +192,26 @@
     const reel = $('reel');
     reel.classList.toggle('landed', !!landed);
     $('frame').innerHTML = '<img alt="" src="' + roster[i].photo + '">';
-    $('reelName').textContent = roster[i].name;
+    setName(roster[i].name);
     if (landed){ void reel.offsetWidth; reel.classList.remove('landed'); void reel.offsetWidth; reel.classList.add('landed'); }
   }
   function showIdle(){
     $('reel').classList.remove('landed', 'spinning');
     $('frame').innerHTML = FIN;
-    $('reelName').textContent = order.length ? '' : 'Ready to draw';
+    setName(order.length ? '' : 'Ready to draw');
   }
+  // Keep the reel text on one line: shrink it only when it would be wider than the card.
+  function setName(t){
+    const el = $('reelName');
+    el.textContent = t;
+    el.style.fontSize = '';
+    const room = el.parentElement.clientWidth * 0.9;
+    if (t && el.scrollWidth > room){
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.max(28, Math.floor(fs * room / el.scrollWidth)) + 'px';
+    }
+  }
+  window.addEventListener('resize', () => setName($('reelName').textContent));
 
   function render(newIdx){
     const done = order.length === N;
